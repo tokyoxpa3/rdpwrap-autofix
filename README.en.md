@@ -1,9 +1,9 @@
 # RDP Wrapper AutoFix
 
+[繁體中文](README.md) ｜ **English**
+
 > Windows Update broke RDP Wrapper? One double-click fixes it.
 > 一次雙擊修好 Windows 更新後的 RDP Wrapper 失效問題。
-
-[繁體中文](README.md) ｜ **English**
 
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?logo=windows)](https://github.com/tokyoxpa3/rdpwrap-autofix)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell)](https://github.com/tokyoxpa3/rdpwrap-autofix)
