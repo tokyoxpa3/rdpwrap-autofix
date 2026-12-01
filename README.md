@@ -1,5 +1,7 @@
 # RDP Wrapper 一鍵修復工具
 
+**繁體中文** ｜ [English](README.en.md)
+
 > Windows 更新後 RDP Wrapper 失效？雙擊一次就好。
 > One-click auto-repair for RDP Wrapper after Windows Update breaks it.
 
@@ -251,6 +253,7 @@ RDP Wrapper 整個生態（包含官方的 `RDPWInst.exe`）長期被各家防�
 | `backup/` | 每次覆蓋前的舊 ini 備份，保留最近 10 份 |
 | `rdpwrap.ini` | 本機保存的 ini，會自動同步成最新版 |
 | `.gitattributes` | 強制 `.bat` / `.ps1` 使用 CRLF，避免換行被改壞導致 cmd 解析錯誤 |
+| `README.en.md` | 英文版說明文件（English README） |
 
 ---
 
