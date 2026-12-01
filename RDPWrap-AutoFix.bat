@@ -1,8 +1,11 @@
 @echo off
-chcp 65001 >nul
+rem --- Do NOT chcp here. Switching the console code page to 65001 before
+rem     starting powershell makes .NET report UI culture as en-US, which
+rem     breaks the language detection inside the .ps1. The script sets
+rem     UTF-8 itself once it is running.
 title RDP Wrapper AutoFix
 
-rem --- 需要系統管理員權限，沒有就自動提權 ---
+rem --- require administrator, self-elevate if needed ---
 net session >nul 2>&1
 if errorlevel 1 (
     echo Requesting administrator privileges...

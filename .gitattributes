@@ -1,0 +1,7 @@
+# 批次檔一律使用 CRLF：cmd.exe 對 LF-only 的 .bat 解析不穩定
+# （尤其檔案內含非 ASCII 字元又中途 chcp 時，會把命令從中間切開執行）
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+*.ini   text eol=crlf
+*.md    text eol=lf

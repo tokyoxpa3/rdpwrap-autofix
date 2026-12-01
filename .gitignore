@@ -12,3 +12,6 @@ rdpwrap.txt
 *.zip
 Thumbs.db
 desktop.ini
+
+# 編輯器 / 助理工具的專案資料
+.workbuddy-ai/

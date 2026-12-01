@@ -22,7 +22,7 @@ patch 偏移量而失效，工作列上的 RDP 圖示就會變成「not supporte
 3. 跑 `install.bat`
 4. 再跑 `reinstall.bat`（關服務 → 複製 ini → 開服務）
 
-**這個工具把它變成一個步驟：雙擊 `一鍵修復RDP.bat`，按 `1`。**
+**這個工具把它變成一個步驟：雙擊 `RDPWrap-AutoFix.bat`，按 `1`。**
 
 ---
 
@@ -32,7 +32,7 @@ patch 偏移量而失效，工作列上的 RDP 圖示就會變成「not supporte
 
 1. 到 [Releases](https://github.com/tokyoxpa3/rdpwrap-autofix/releases) 下載最新的 zip
 2. 解壓縮到任何資料夾（路徑不要有特殊符號）
-3. 雙擊 **`一鍵修復RDP.bat`**
+3. 雙擊 **`RDPWrap-AutoFix.bat`**
 4. 跳出 UAC 時按「是」
 5. 在選單按 **`1`**
 
@@ -43,7 +43,7 @@ patch 偏移量而失效，工作列上的 RDP 圖示就會變成「not supporte
 ```powershell
 git clone https://github.com/tokyoxpa3/rdpwrap-autofix.git
 cd rdpwrap-autofix
-.\一鍵修復RDP.bat
+.\RDPWrap-AutoFix.bat
 ```
 
 ---
@@ -52,15 +52,15 @@ cd rdpwrap-autofix
 
 ```
 ============================================================
-  RDP Wrapper 一鍵修復工具  v1.0.0
+  RDP Wrapper 一鍵修復工具  v1.1.1
 ============================================================
 ------------------------------------------------------------
- Windows 組建     : 26200.9457
- termsrv.dll      : 10.0.26100.9444
- Wrapper 狀態     : 已安裝 (C:\Program Files\RDP Wrapper)
- 目前 ini 版本    : 2026-09-09a
- ini 支援此組建   : 是
- Terminal Services: Running
+ Windows 組建        : 26200.9974
+ termsrv.dll         : 10.0.26100.9818
+ Wrapper 狀態        : 已安裝（C:\Program Files\RDP Wrapper）
+ 目前 ini 版本       : 2026-11-16
+ ini 支援此組建      : 是
+ Terminal Services   : Running
 ------------------------------------------------------------
 
  1. 檢查並自動修復（建議）
@@ -108,6 +108,9 @@ cd rdpwrap-autofix
 
 # 指定自訂 ini 來源
 .\RDPWrap-AutoFix.ps1 -Mode Force -Source "https://example.com/rdpwrap.ini"
+
+# 指定介面語言（auto / zh-TW / zh-CN / en）
+.\RDPWrap-AutoFix.ps1 -Mode Check -Lang en
 ```
 
 | 參數 | 說明 |
@@ -115,6 +118,41 @@ cd rdpwrap-autofix
 | `-Mode` | `Menu`（預設）、`Auto`、`Check`、`Update`、`Force`、`Reinstall`、`RegisterTask`、`UnregisterTask` |
 | `-Source` | 自訂 ini 網址，省略則使用內建的多個鏡像來源 |
 | `-Yes` | 不詢問任何確認，直接執行 |
+| `-Lang` | 介面語言：`auto`（預設，依系統語系判斷）、`zh-TW`、`zh-CN`、`en` |
+
+---
+
+## 介面語言
+
+工具會依**系統顯示語言**自動選擇介面語言，不需要任何設定：
+
+| 系統顯示語言 | 介面 |
+| --- | --- |
+| 繁體中文（`zh-TW` / `zh-HK` / `zh-MO`） | 繁體中文 |
+| 简体中文（`zh-CN` / `zh-SG`） | 简体中文 |
+| 其他語系（en、ja、de…） | English |
+
+判斷順序：`-Lang` 參數 → 環境變數 `RDPWRAP_LANG` → 系統顯示語言（讀登錄檔）→ 系統地區設定 → 英文。
+
+> **為什麼讀登錄檔而不是 .NET culture？**
+> 如果主控台在啟動 PowerShell **之前**就先 `chcp 65001`（早期版本的 `.bat` 就是這樣寫的），
+> .NET 的 `CurrentUICulture` 會被誤報成 `en-US`，導致介面變英文。
+> 現在改成讀 `HKCU\Control Panel\Desktop\PreferredUILanguages`，
+> 不受主控台代碼頁影響；`.bat` 也不再提前切換代碼頁，改由 `.ps1` 自己設定 UTF-8。
+
+想強制指定（例如英文版 Windows 但想看中文）：
+
+```powershell
+.\RDPWrap-AutoFix.ps1 -Mode Menu -Lang zh-TW
+```
+
+```bat
+set RDPWRAP_LANG=zh-CN
+RDPWrap-AutoFix.bat
+```
+
+> 為什麼簡體中文系統不直接顯示繁體？簡體中文 Windows 的主控台字型（新宋体）缺少部分繁體專用字形，
+> 硬顯示會變成方框或缺字，所以簡體系統改走簡體訊息表。
 
 ---
 
@@ -207,11 +245,12 @@ RDP Wrapper 整個生態（包含官方的 `RDPWInst.exe`）長期被各家防�
 
 | 檔案 | 用途 |
 | --- | --- |
-| `一鍵修復RDP.bat` | 雙擊入口，自動跳 UAC 提權 |
+| `RDPWrap-AutoFix.bat` | 雙擊入口，自動跳 UAC 提權 |
 | `RDPWrap-AutoFix.ps1` | 主程式 |
 | `RDPWrap-AutoFix.log` | 執行記錄，出問題時看這個 |
 | `backup/` | 每次覆蓋前的舊 ini 備份，保留最近 10 份 |
 | `rdpwrap.ini` | 本機保存的 ini，會自動同步成最新版 |
+| `.gitattributes` | 強制 `.bat` / `.ps1` 使用 CRLF，避免換行被改壞導致 cmd 解析錯誤 |
 
 ---
 
